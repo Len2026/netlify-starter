@@ -10,4 +10,11 @@ const app = Waline({
   },
 });
 
-module.exports.handler = serverless(http.createServer(app));
+console.log('DEBUG think.env =', globalThis.think && globalThis.think.env);
+
+const handler = serverless(http.createServer(app));
+
+module.exports.handler = async (event, context) => {
+  console.log('DEBUG event.path =', event.path);
+  return handler(event, context);
+};
